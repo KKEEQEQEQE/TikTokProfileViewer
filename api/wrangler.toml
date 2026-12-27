@@ -1,0 +1,6 @@
+name = "tokview-api"
+main = "src/index.js"
+compatibility_date = "2026-12-27"
+
+[vars]
+API_VERSION = "0.1.0"

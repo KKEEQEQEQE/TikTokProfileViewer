@@ -1,23 +1,39 @@
 # TokView
 
-A TikTok public-profile viewer hosted entirely on GitHub Pages.
+TokView can run entirely on your Windows PC and be used by devices connected to the same home Wi-Fi.
 
-## GitHub-only API
+## Start the local site
 
-GitHub Pages can host static JSON endpoints, but it cannot run a live backend or proxy requests. These endpoints are therefore static:
+1. Install Node.js 18 or newer from https://nodejs.org/.
+2. Download this repository to your PC and extract it.
+3. Open PowerShell in the extracted `TikTokProfileViewer` folder.
+4. Run:
 
-- `/api/health.json` — API status.
-- `/api/capabilities.json` — supported and unsupported data access.
+```powershell
+npm start
+```
 
-A live arbitrary-username profile API needs a permitted data provider or TikTok account-owner OAuth. GitHub Actions can automate repository tasks, but it is not an always-on HTTP API server.
+5. On the PC, open http://localhost:3000.
 
-## Current website functionality
+Keep the PowerShell window open while using the site.
 
-The frontend accepts a TikTok username and attempts TikTok's official Creator Profile Embed. TikTok controls whether the embed renders.
+## Open it on another device on your home Wi-Fi
 
-## Data access limitations
+1. On the PC, open PowerShell and run `ipconfig`.
+2. Find the active Wi-Fi adapter's `IPv4 Address` (usually something like `192.168.0.25`).
+3. On your phone or other device connected to the same Wi-Fi, open `http://YOUR-PC-IP:3000`, replacing the example with that IPv4 address.
 
-- TikTok's official Display API requires the account owner to authorize the app; it is not an arbitrary public-username lookup API.
-- The official embed and video oEmbed are not a general-purpose profile-data API.
-- This project does not scrape TikTok, use session cookies, bypass access controls, or invent unavailable data.
-- Reposts, Stories, and follower/following lists are not available through the official public embed.
+If Windows Firewall asks, allow Node.js on **Private networks only**. Do not enable public-network access, configure router port forwarding, or share this address outside your home network. You can reserve the PC's local IP in your router if you want the address to stay consistent.
+
+## API routes
+
+- `GET /api/health`
+- `GET /api/capabilities`
+
+The frontend and API share the same local origin, avoiding the GitHub Pages HTTPS-to-local-HTTP browser restriction.
+
+## TikTok data limitations
+
+The current profile lookup uses TikTok's official Creator Profile Embed. TikTok controls whether it renders and what details it shows. The official Display API requires account-owner authorization; it does not provide arbitrary username lookup. Reposts, Stories, and follower/following lists are not available through the official embed.
+
+This project does not scrape TikTok, use session cookies, bypass access controls, or fabricate profile data.

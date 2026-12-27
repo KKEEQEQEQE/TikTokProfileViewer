@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "service": "TokView API",
+  "hosting": "GitHub Pages",
+  "mode": "static",
+  "note": "GitHub Pages serves static JSON; it does not run backend code."
+}

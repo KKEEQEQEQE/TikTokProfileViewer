@@ -19,12 +19,12 @@ footer{text-align:center;color:#666675;font-size:12px;margin-top:28px}
 </style>
 </head>
 <body>
-<header><div class="brand">tok<span>view</span></div><div class="tag">PUBLIC PROFILE VIEWER</div></header>
+<header><div class="brand">tok<span>view</span></div><div class="tag" id="apiBadge">LOCAL NETWORK</div></header>
 <main>
 <section class="hero"><div class="eyebrow">Explore public profiles</div><h1>TikTok, without the noise.</h1><p>Look up a public creator profile and view TikTok's official embedded profile card.</p></section>
 <form class="search" id="searchForm"><input id="username" autocomplete="off" spellcheck="false" placeholder="Enter a TikTok username…" aria-label="TikTok username"><button type="submit">Search</button></form>
 <div class="hint">Enter a username with or without the @ symbol</div>
-<div class="notice">TokView uses TikTok's official Creator Profile Embed. It can show profile details, follower metrics and up to 10 recent videos when TikTok allows the profile to be embedded. Private and underage accounts cannot be embedded. Reposts, Stories and follower lists aren't provided by this embed.</div>
+<div class="notice" id="apiNotice">Checking your local TokView server…</div><div class="notice">TokView uses TikTok's official Creator Profile Embed. It can show profile details, follower metrics and up to 10 recent videos when TikTok allows the profile to be embedded. Private and underage accounts cannot be embedded. Reposts, Stories and follower lists aren't provided by this embed.</div>
 <section class="panel" aria-live="polite">
 <h2 id="panelTitle">Search for a profile</h2><p id="panelDescription">The official TikTok profile embed will appear here.</p>
 <div class="embed-wrap" id="embedArea"><div class="empty"><b>Nothing loaded yet</b>Enter a TikTok username above to look up its official profile embed.</div></div>
@@ -40,6 +40,13 @@ const embedArea=document.querySelector('#embedArea');
 const panelTitle=document.querySelector('#panelTitle');
 const panelDescription=document.querySelector('#panelDescription');
 let embedScript=null;
+fetch('/api/health').then(response=>{if(!response.ok)throw new Error('offline');return response.json();}).then(data=>{
+ document.querySelector('#apiBadge').textContent='LOCAL API ONLINE';
+ document.querySelector('#apiNotice').textContent='Connected to your local TokView server. This page and its API are running from your PC on your home network.';
+}).catch(()=>{
+ document.querySelector('#apiBadge').textContent='API OFFLINE';
+ document.querySelector('#apiNotice').textContent='Local API unavailable. Start TokView on your PC and open this page using your PC’s local network address.';
+});
 form.addEventListener('submit',event=>{
  event.preventDefault();
  const username=input.value.trim().replace(/^@/,'');

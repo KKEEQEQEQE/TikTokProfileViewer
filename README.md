@@ -1,21 +1,22 @@
 # TokView
 
-A lightweight public TikTok profile viewer interface.
+A lightweight public TikTok profile viewer hosted on GitHub Pages.
 
-## Current status
+## Current functionality
 
-The first commit contains the responsive frontend only. Search currently validates a username and updates the preview; it does not retrieve TikTok data yet.
+- Accepts a TikTok username.
+- Loads TikTok's official Creator Profile Embed for that profile.
+- The official embed can show creator profile information, follower metrics, and up to 10 recent videos when TikTok permits embedding.
 
-## Planned architecture
+## Important limitations
 
-- Static frontend hosted on GitHub Pages.
-- A small server-side adapter only if a lawful, reliable public data source requires it.
-- Clearly label unsupported or unavailable sections.
-- Never expose API keys in frontend code or commit secrets to this repository.
+- TikTok says private accounts and underage accounts cannot be embedded.
+- The official embed does not provide reposts, Stories, or lists of followers/following.
+- This project does not scrape TikTok, bypass access controls, or invent unavailable data.
 
-## Data and privacy
+## Future API integration
 
-This project is intended for public information that is legitimately accessible. It does not attempt to access private accounts, bypass login/access controls, or retrieve restricted data.
+TikTok's Display API can return profile information and recent videos for the TikTok account owner after that person authorizes the app. It requires TikTok developer approval and server-side token handling. It is not an arbitrary-username lookup API.
 
 ## Run locally
 

@@ -1,0 +1,22 @@
+{
+  "service": "TokView API",
+  "version": "0.1.0",
+  "hosting": "GitHub Pages",
+  "mode": "static",
+  "capabilities": {
+    "health": true,
+    "capabilities": true,
+    "arbitraryPublicProfileLookup": false,
+    "accountOwnerAuthorizedDisplayApi": false,
+    "videoOEmbedProxy": false,
+    "reposts": false,
+    "stories": false,
+    "followerLists": false,
+    "followingLists": false
+  },
+  "reason": "A GitHub Pages site can serve static files but cannot run a server-side API. TikTok Display API access requires account-owner authorization and app setup.",
+  "routes": {
+    "health": "/api/health.json",
+    "capabilities": "/api/capabilities.json"
+  }
+}
